@@ -11,9 +11,9 @@ A change is saved the moment its call answers, and these tools can't undo it. A 
 
 Use the CloudCat server that this plugin brings: its tools are the ones named here. A person may have another connector or app with CloudCat in its name. One without `describe_catalogue` and `update_item` is not this one. If you can't tell which to use, ask the person before calling anything.
 
-## The access mode
+## Full access
 
-CloudCat lets an assistant either read and change a catalogue or import into it, never both at once, and only the person switches between the two, in CloudCat. These tools answer in the access mode. If a tool answers that your access is importing, stop and pass on what it says.
+CloudCat lets an assistant either read and change a catalogue or import into it, never both at once, and only the person switches between the two, in CloudCat. These tools answer only in Full access. If a tool answers that your access is importing, stop and pass on what it says.
 
 These tools change what is already there, and add records around the items: sales, costs, consignments, contacts, collections, statements, CV lines, variants, units and stock. A new item comes in by importing, and nothing here removes a record: the person removes an item, a sale or a cost in CloudCat.
 

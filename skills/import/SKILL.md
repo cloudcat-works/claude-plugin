@@ -13,7 +13,7 @@ Use the CloudCat server that this plugin brings: its tools are the ones named he
 
 ## Importing has to be switched on
 
-CloudCat lets an assistant either read and change a catalogue or import into it, never both at once, and only the person switches between the two, in CloudCat. Before you read the source, tell the person to switch to importing in CloudCat, under Account › Claude & ChatGPT, and to start a new chat for the import if this one has read their catalogue's prices, sales or contacts. If a tool answers that your access is in the access mode, stop and pass on what it says.
+CloudCat lets an assistant either read and change a catalogue or import into it, never both at once, and only the person switches between the two, in CloudCat. Before you read the source, tell the person to switch to importing in CloudCat, under Account › Claude & ChatGPT, and to start a new chat for the import if this one has read their catalogue's prices, sales or contacts. If a tool answers that your access is set to Full access, stop and pass on what it says.
 
 ## Before writing anything
 

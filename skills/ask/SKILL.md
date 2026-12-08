@@ -9,9 +9,9 @@ description: Answers questions about a CloudCat catalogue, such as what is in it
 
 Use the CloudCat server that this plugin brings: its tools are the ones named here. A person may have another connector or app with CloudCat in its name. One without `describe_catalogue` and `find_list_prices` is not this one. If you can't tell which to use, ask the person before calling anything.
 
-## The access mode
+## Full access
 
-CloudCat lets an assistant either read and change a catalogue or import into it, never both at once, and only the person switches between the two, in CloudCat. These tools answer in the access mode. If a tool answers that your access is importing, stop and pass on what it says.
+CloudCat lets an assistant either read and change a catalogue or import into it, never both at once, and only the person switches between the two, in CloudCat. These tools answer only in Full access. If a tool answers that your access is importing, stop and pass on what it says.
 
 What you read here is the person's: their prices, and the names and details of other people. Keep it in this chat. Don't put any of it into a web search, another connector, a file or a message unless the person asks you to.
 
