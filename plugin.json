@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cloudcat",
+  "version": "0.24.0",
+  "description": "Answers questions about your CloudCat catalogue, changes what it holds when you ask, and adds items to it from a spreadsheet, a document, a web page or a store export.",
+  "author": { "name": "CloudCat", "url": "https://cloudcat.works" },
+  "homepage": "https://cloudcat.works",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CloudCat",
+        "shortDescription": "Ask about your CloudCat catalogue, and add items to it.",
+        "developerName": "CloudCat",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://cloudcat.works",
+        "defaultPrompt": [
+          "What did I sell last quarter, by month?",
+          "Add the items in this spreadsheet to my CloudCat catalogue."
+        ]
+      }
+    }
+  }
+}

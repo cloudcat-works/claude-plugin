@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cloudcat": {
+      "type": "http",
+      "url": "https://cloudcat.works/mcp"
+    }
+  }
+}
