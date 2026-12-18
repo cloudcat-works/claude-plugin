@@ -1,6 +1,6 @@
 ---
 name: change
-description: Changes what a CloudCat catalogue already holds, such as an item's description and fields, its status, its list price or its location, records a sale or a cost, keeps a consignment, and adds or changes a contact, a collection, a maker's text, a variant or stock. Use when someone asks to update, correct, rewrite, reprice, move or mark something in their CloudCat catalogue, to record that something sold or what something cost, to start, send out, take back or report on a consignment, or to add a contact, a collection, a statement, a CV line, a variant, a unit or stock.
+description: Changes what a CloudCat catalogue already holds, such as an item's description and fields, its status, its list price or its location, records a sale or a cost, keeps a consignment, and adds or changes a contact, a collection, a maker's text, a variant or stock, and writes a copy of a site template. Use when someone asks to update, correct, rewrite, reprice, move or mark something in their CloudCat catalogue, to record that something sold or what something cost, to start, send out, take back or report on a consignment, or to add a contact, a collection, a statement, a CV line, a variant, a unit or stock, or to write or change a site template.
 ---
 
 # Changing a CloudCat catalogue
@@ -94,3 +94,11 @@ These tools change what is already there, and add records around the items: sale
 2. `add_unit` adds one unit to a numbered variant, by its number or a label.
 3. `record_stock_movement` records copies of a variant that counts them coming in, given away, written off or recounted. A sale is never a stock movement: `record_sale` takes the copies off.
 4. These tools can't change a variant's own name or size once added, or remove a variant, a unit or a movement. Say so: the person does that in CloudCat.
+
+## Site templates
+
+1. A template is the text a site and its share pages are drawn with: a layout, a page for each kind of page it draws, parts, a stylesheet and a settings file. It needs a Home page to draw a site or a Share page to draw a share link, and a page it leaves out is a page the site doesn't have. `find_site_templates` lists them, the built-ins by name and the workspace's own by id, each saying whether it is in use.
+2. `site_template_reference` answers the template documentation a page at a time: with no page, the list of pages and the rules for writing a template; with a page from that list, that page, such as a component's inputs with how a built-in places it, or a kind of page's data. Before you write a file, read the pages for what it uses. `describe_site_template` answers a template's files and the whole text of one.
+3. A built-in and a template in use never change here. `duplicate_site_template` copies one into a new template of the workspace's own, which nothing uses until the person picks it in CloudCat. With `start: "share"` the copy holds only what draws a share page.
+4. `write_site_template_file` writes one file's whole text into such a copy, or removes a part or a page with `text: null`. It saves only if the whole template still checks; otherwise it changes nothing and answers each error's file, line and column. Fix them and write the file again.
+5. Each answer links the template's page in CloudCat, where the person sees it drawn. Give them the link: only they put a template to use.
