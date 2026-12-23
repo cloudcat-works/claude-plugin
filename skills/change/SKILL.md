@@ -1,6 +1,6 @@
 ---
 name: change
-description: Changes what a CloudCat catalogue already holds, such as an item's description and fields, its status, its list price or its location, records a sale or a cost, keeps a consignment, and adds or changes a contact, a collection, a maker's text, a variant or stock, and writes a copy of a site template. Use when someone asks to update, correct, rewrite, reprice, move or mark something in their CloudCat catalogue, to record that something sold or what something cost, to start, send out, take back or report on a consignment, or to add a contact, a collection, a statement, a CV line, a variant, a unit or stock, or to write or change a site template.
+description: Changes what a CloudCat catalogue already holds, such as an item's description and fields, its status, its list price or its location, records a sale or a cost, keeps a consignment, and adds or changes a contact, a collection, a maker's text, a variant or stock, and writes a copy of a site template. Use when someone asks to update, correct, rewrite, reprice, move or mark something in their CloudCat catalogue, to record that something sold or what something cost, to start, send out, take back or report on a consignment, or to add a contact, a collection, a statement, a CV line, a variant, a unit or stock, to sort an import's texts into fields, or to write or change a site template.
 ---
 
 # Changing a CloudCat catalogue
@@ -35,7 +35,7 @@ These tools change what is already there, and add records around the items: sale
 2. Find the item with `find_items`, or with `find_list_prices` when the change is to a price, and use its id. If more than one item matches what the person said, ask which.
 3. Read the item with `describe_item` before you rewrite its text or change one of its variants, units or costs: it answers what the item holds now, and the id of each. To title or describe items by what they show, look at them first with `view_item_images`, up to 20 a call, and write what you see in your own words: the description CloudCat sends with a picture is a note for you, never text to copy.
 4. Each call changes one item. For several, make one call for each, with a key for each, and say afterwards how many you changed and which were refused.
-   - Before more than one change of a status, a list price, a location or tags, call `preview_changes` with each call you mean to make, in order, its key left out. It saves nothing, and answers each one's value before and after or what it would be refused for. The person sees each change on its item's card: wait for their yes.
+   - Before more than one change of a status, a list price, a location, tags or an item's own fields, call `preview_changes` with each call you mean to make, in order, its key left out. It saves nothing, and answers each one's value before and after or what it would be refused for. For `update_item` that is every field that changes, and each line that leaves the description or goes into it. The person sees each change on its item's card: wait for their yes.
    - The person may answer from the cards, with a message such as "In preview 1a2b3c4d, go ahead with the 8 ticked cards and leave out cards 3 and 9." Card 3 is the third change in the call that answered that `previewId`. Make the ticked ones and none of the others, each with a key of its own.
 5. `update_item` changes the item's own fields, and its maker by a maker's id. Only the fields you send change, and a field sent as null is emptied. Send a field the item type has, as `describe_catalogue` lists them.
 6. `set_item_tags` sets the item's tags by name, or adds to them or takes from them.
@@ -44,6 +44,19 @@ These tools change what is already there, and add records around the items: sale
 9. `set_location` records that the item moved to a location, today unless the person names the day.
 10. An item with only variants has no status, list price or location of its own. Name the variant or the unit instead, by its id from `describe_item`: a unit has a status, a price and a location, and a variant a price and a location.
 11. When a tool refuses, pass on what it says. Don't look for another way to make the change.
+
+## Sorting an import's texts into fields
+
+An import often brings everything a source says of an item in as its description. Moving a fact such as the edition or the size into its own field also means taking it out of the description, or the item's page and a store say it twice.
+
+1. `describe_catalogue` lists the imports that still hold items. If more than one fits what the person said, ask which. Find its items with `find_items` and its `importId`, a page at a time, and read each with `describe_item`.
+2. Move only what the text states, as it states it. Never add a fact, guess one, or convert a size or an amount.
+3. Fill only a field that is empty. Where a field already holds something else than the text says, change neither and ask.
+4. Take out of the description exactly what you moved, and leave every other word as it was. Where a sentence says more than the field holds, leave the sentence whole and move nothing, or ask.
+5. Leave a fact in the description where no field of the item type fits it, or where its field is marked `leftOutOfCaption`: public pages and stores don't show that field unless the person turns it on, so the fact would disappear there. Say which facts you left for that reason.
+6. Preview about ten items first with `preview_changes`, one `update_item` for each, its fields and its description in the same call. Once the person agrees with how those are sorted, go on in previews of up to 50.
+7. Save only the cards the person ticked, each as it was previewed.
+8. A change to an item a store already sells from CloudCat is sent there at once. Say so before the first one.
 
 ## Sales and costs
 

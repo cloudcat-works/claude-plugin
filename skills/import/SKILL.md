@@ -22,12 +22,17 @@ CloudCat lets an assistant either read and change a catalogue or import into it,
    - Fill a field only from what the source states. Never infer a value it doesn't give (a language, a binding, a date), and never copy one in from the values already in use.
    - A tag is one the source itself gives as a tag, category or keyword. A yes-or-no column ("Signed?") or a detail ("framed") goes in the field that holds it, or is left out and mentioned.
    - Pick each row's item type from what the row is.
-   - The inventory number is the item's own reference in the source: a Shopify variant's SKU, a dealer's book number, a stock list's number. Copy it exactly as written. Use it as the row's `ref` too, and a row number or the item's page address only when there is none.
+   - The inventory number is the item's own reference in the source: a product's SKU, a dealer's book number, a stock list's number. Copy it exactly as written. Use it as the row's `ref` too, and a row number or the item's page address only when there is none.
+   - A product sold in several versions (sizes, colours, formats) is one row, with one of its `variants` for each. A store export often gives each version a line of its own, sharing a handle or a title. Several options become one name, "A3 / Black". The price, the count and what it weighs packed go on each variant, and none of them on the row.
+   - A product with one version and more than one in stock is one row too, with one variant that has its count and no name. With one in stock it is a row with no `variants`.
+   - A variant's count is how many the source says there are now, 0 for none left. If the source gives no count, ask. Never guess one, and never leave a product out for having none left.
+   - With `variants`, the inventory number is the SKU they all share. Where their SKUs differ, leave it out, use the product's handle or page address as the `ref`, and tell the person those SKUs aren't copied.
+   - `shipping` is what a thing weighs and measures packed, as a store's shipping weight does. Fill it only when the source gives that, and read a weight of 0 as none given.
    - A size is width and height (and depth) with a unit. If the source doesn't say which way round its sizes are, read them height before width and tell the person you did. A size that isn't width by height ("32 cm high, 30 cm diameter") goes in as text.
    - A price needs a currency the workspace lists. If the source doesn't state the currency, ask. If it names one the workspace doesn't list, send the row with no price at all, and list it for the person: they can add the currency in CloudCat or price it by hand. Never convert, and never send it as price on request or as a note.
    - Image URLs are absolute https URLs of the full-size image, the main one first. Resolve a relative URL against the page's address. Skip logos, banners and thumbnails.
 3. Match each maker's name to an existing maker, allowing for accents, case, initials and "Surname, Forename". Use `find_makers` when the list `describe_catalogue` gave is cut short. A match is sure only when the names agree once those are set aside: a name sharing only a surname or initials with a maker ("Jide Okafor" and "J. M. Okafor") may be someone else, so ask. A maker the workspace doesn't have is created before the items that name them.
-4. Leave out what isn't an item in a catalogue: gift cards, shipping, navigation, "you may also like". A product with several variants can't be imported yet, so leave it out and list it.
+4. Leave out what isn't an item in a catalogue: gift cards, shipping, navigation, "you may also like". Leave out and list a product whose copies the source numbers one by one ("3/25"), since a variant here only counts them, and one with more versions than the `variantsPerRow` limit. An item type that `describe_catalogue` doesn't mark `takesVariants` can't hold several versions or copies: ask the person whether another type fits, or leave the product out and list it.
 5. Put items in a collection only when the person asks. A published collection shows its items on the site and the API straight away, and on a shop once the import is released in CloudCat.
 6. Call `preview_items` with every row you mean to add, in calls of at most the `rowsPerCall` that `describe_catalogue`'s limits give. It saves nothing. It refuses a row with the field and the reason, and its notes flag a title already in the catalogue, a missing maker and a missing inventory number. Fix what it refuses. Leave out a row whose title is already there, or ask when it could be a second copy. `find_items` is for looking closer at a row the preview flags, not for checking rows one at a time. Each answer names its preview by `previewId`, and the person sees its rows as cards numbered from 1, in the order you sent them.
 
@@ -49,7 +54,7 @@ A photo attached to the chat can't reach CloudCat. If the person's photos are on
 
 Show the person a short summary and wait for a yes:
 
-- how many items will be added, and as which item type;
+- how many items will be added, and as which item type, and how many of them have variants;
 - the makers you will create;
 - what you left out, and why;
 - every question you need answered (a currency, a maker you couldn't match);

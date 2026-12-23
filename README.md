@@ -12,6 +12,7 @@ Install the plugin, then connect it to CloudCat when your assistant asks: you si
 - "Who bought from me this year, and how do I reach them?"
 - "Mark Evening light as reserved, with a note that it's for the Hartmanns."
 - "Put Evening light at 1,400 euros and rewrite its description from these notes."
+- "Sort the descriptions of my last import into fields, such as the edition and the size."
 - "Evening light sold yesterday for 1,300 euros. Record the sale, and 120 euros for its framing."
 - "Start a consignment with Gallery North and send Morning fog out on it."
 - "Add Mara Hartmann as a contact, and a collection called Autumn show with these three in it."
