@@ -9,7 +9,7 @@ What you add is live at once, and these tools can't change or remove it afterwar
 
 ## The connector
 
-Use the CloudCat server that this plugin brings: its tools are the ones named here. A person may have another connector or app with CloudCat in its name. One without `describe_catalogue` and `start_import` is not this one. If you can't tell which to use, ask the person before calling anything.
+Use the CloudCat server these instructions came with: its tools are the ones named here. A person may have another connector or app with CloudCat in its name. One without `describe_catalogue` and `start_import` is not this one. If you can't tell which to use, ask the person before calling anything.
 
 ## Importing has to be switched on
 

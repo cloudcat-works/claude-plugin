@@ -9,7 +9,7 @@ A change is saved the moment its call answers, and these tools can't undo it. A 
 
 ## The connector
 
-Use the CloudCat server that this plugin brings: its tools are the ones named here. A person may have another connector or app with CloudCat in its name. One without `describe_catalogue` and `update_item` is not this one. If you can't tell which to use, ask the person before calling anything.
+Use the CloudCat server these instructions came with: its tools are the ones named here. A person may have another connector or app with CloudCat in its name. One without `describe_catalogue` and `update_item` is not this one. If you can't tell which to use, ask the person before calling anything.
 
 ## Full access
 
