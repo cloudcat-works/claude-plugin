@@ -1,6 +1,6 @@
 # CloudCat for Claude and ChatGPT
 
-The plugin for [CloudCat](https://cloudcat.works), the catalogue for people who make, collect and sell, in Claude and in ChatGPT. Ask your assistant about your catalogue, such as what something is priced at. Or give it a spreadsheet, a document, a web page or a store export, and it adds what it finds to your CloudCat catalogue as items, with their makers and images.
+The plugin for [CloudCat](https://cloudcat.works), the catalogue for people who make, collect and sell, in Claude and in ChatGPT. Ask your assistant about your catalogue, such as what something is priced at. Or give it a spreadsheet, a document, a web page or a store export, or name a store connected to CloudCat, such as Shopify, and it adds what it finds to your CloudCat catalogue as items, with their makers and images.
 
 ## How to use it
 
@@ -21,6 +21,7 @@ To add, switch to importing in CloudCat, under Account › Claude & ChatGPT, and
 
 - "Add the items in this spreadsheet to my CloudCat catalogue."
 - "Add what's on this page to my CloudCat catalogue, with the images."
+- "Import my Shopify products into CloudCat. Sort each description into the right fields, and show me a preview first."
 
 Your assistant reads the source, checks every row with CloudCat first, and shows you what it would add, with its questions and guesses. Nothing is written until you say yes. Everything it adds goes into one import, which you can review in CloudCat and undo as a whole.
 
@@ -28,7 +29,7 @@ It does one or the other, never both at once. In Full access it changes what you
 
 ## What it sends
 
-It holds no data itself and talks only to CloudCat, at `https://cloudcat.works/mcp`. Your assistant sends CloudCat the rows it means to add and the addresses of their images, which CloudCat fetches. In Full access, it receives what you can see in CloudCat, such as your list prices, sales and contacts, and sends the changes you ask for. While importing, it receives a description of your catalogue: its item types and fields, makers, collections, tags, locations and listing currencies, with no prices, sales or contacts. What is added is kept as anything you add by hand is.
+It holds no data itself and talks only to CloudCat, at `https://cloudcat.works/mcp`. Your assistant sends CloudCat the rows it means to add and the addresses of their images, which CloudCat fetches. In Full access, it receives what you can see in CloudCat, such as your list prices, sales and contacts, and sends the changes you ask for. While importing, it receives a description of your catalogue: its item types and fields, makers, collections, tags, locations and listing currencies, with no prices, sales or contacts. From a connected store it receives each product's words, such as its title, description and tags, and never its price or its stock, which CloudCat takes from the store itself. What is added is kept as anything you add by hand is.
 
 ## About this repository
 

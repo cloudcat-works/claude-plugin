@@ -1,8 +1,8 @@
 {
   "name": "cloudcat",
   "displayName": "CloudCat",
-  "version": "0.33.0",
-  "description": "Answers questions about your CloudCat catalogue, changes what it holds when you ask, and adds items to it from a spreadsheet, a document, a web page or a store export.",
+  "version": "0.35.0",
+  "description": "Answers questions about your CloudCat catalogue, changes what it holds when you ask, and adds items to it from a spreadsheet, a document, a web page, a store export or a connected store such as Shopify.",
   "author": { "name": "CloudCat", "url": "https://cloudcat.works" },
   "homepage": "https://cloudcat.works",
   "privacyPolicyUrl": "https://cloudcat.works/privacy",
